@@ -1,15 +1,40 @@
-# Build artifacts
+*.o
 *.ko
 *.mod
 *.mod.c
 *.mod.o
-*.o
-modules.order
-Module.symvers
 .*.cmd
-
-# Compiled device tree overlay
+Module.symvers
+modules.order
+.module-common.o
 overlay/*.dtbo
+scripts/__pycache__/
 
-# Editor / IDE
+# Kernel module and device tree build output
+*.ko.*
+*.dtb
+*.dtbo
+*.d
+*.order
+*.symvers
+.tmp_versions/
+.*.d
+
+# Local DKMS and distribution packaging work
+/dkms/
+/arch/
+/pkg/
+*.pkg.tar.*
+*.src.tar.*
+*.deb
+*.rpm
+*.changes
+*.buildinfo
+make.log
+
+# Python and editor scratch files
 .claude/
+__pycache__/
+*.py[cod]
+*~
+*.swp

@@ -24,9 +24,10 @@
 			status = "okay";
 
 			ups_hat: battery@2d {
-				compatible = "ups-hat,battery";
+				compatible = "waveshare,ups-hat-e";
 				reg = <0x2d>;
 				status = "okay";
+				charge-full-design-milliamp-hours = <5000>;
 			};
 		};
 	};
