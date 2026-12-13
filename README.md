@@ -50,3 +50,7 @@ Any failed or implausible poll makes measured properties unavailable until a com
 The driver reports battery and external power state through the Linux power supply subsystem. The operating system's power policy (for example, UPower or a desktop power manager) decides when to warn and shut down on low battery. Configure that policy with enough reserve for a clean shutdown. The driver only cancels I²C polling during shutdown, reboot, removal, and suspend.
 
 The HAT's battery protection is a last resort if the host remains on until the cells are depleted; it cannot perform a clean Linux shutdown. Waveshare does not specify a Linux shutdown threshold for its protection circuit. The driver does **not** write `0x55` to register `0x01`: [Waveshare documents](https://docs.waveshare.com/UPS-HAT-E-Tutorials-Raspberry-Pi) that as a one-time command to cut output after about 30 seconds and wait for input power before restarting. Issuing it from the kernel shutdown callback would also affect a normal reboot.
+
+## License
+
+GPL-2.0-only. See [LICENSE](LICENSE).
